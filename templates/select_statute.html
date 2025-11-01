@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Select Version - {{ title }}
+{% endblock %}
+
+{% block main %}
+    <h1 class="mb-4">Select Version of "{{ title }}"</h1>
+    <div class="versions-list text-start mx-auto" style="max-width: 800px;">
+        {% if versions %}
+            <div class="card">
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item bg-light border-top">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <strong>Version Date</strong>
+                            </div>
+                            <div class="col-md-4">
+                                <strong>Status</strong>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <strong>Actions</strong>
+                            </div>
+                        </div>
+                    </div>
+                    {% for version in versions %}
+                        <div class="list-group-item">
+                            <div class="row align-items-center">
+                                <div class="col-md-4">
+                                    {{ version['date'] }}
+                                </div>
+                                <div class="col-md-4">
+                                    {% if version['is_current'] %}
+                                        <span class="badge bg-success">Latest Version</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Historical Version</span>
+                                    {% endif %}
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <div class="btn-group" role="group">
+                                        <a href="{{ version['url'] }}" target="_blank" class="btn btn-primary btn-sm">View on Site</a>
+                                        {% if version['pdf'] %}
+                                            <a href="{{ version['pdf'] }}" target="_blank" class="btn btn-outline-secondary btn-sm ms-2">
+                                                <i class="fa fa-file-pdf-o"></i> PDF
+                                            </a>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% else %}
+            <p class="alert alert-info">No historical versions found.</p>
+        {% endif %}
+    </div>
+    <div class="mt-4">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Search</a>
+    </div>
+{% endblock %}

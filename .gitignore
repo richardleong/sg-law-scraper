@@ -1,0 +1,26 @@
+# GitHub folder
+.github/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Flask session files
+flask_session/
+
+# Virtual environment
+venv/
+env/
+ENV/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Database
+*.db
+*.sqlite3
+
+# Environment variables
+.env

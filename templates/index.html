@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Search
+{% endblock %}
+
+{% block main %}
+    <h1 class="mb-4">Search for Singaporean Cases or Statutes</h1>
+    <form action="/" method="post" class="mb-3">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        <div class="mb-3">
+            <input autocomplete="off" autofocus class="form-control mx-auto w-auto" 
+                   id="query" name="query" placeholder="Case name or Statute" required type="text">
+        </div>
+
+        <div class="mb-3">
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="search_type" 
+                       id="case" value="case" checked>
+                <label class="form-check-label" for="case">Case Law</label>
+            </div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" name="search_type" 
+                       id="statute" value="statute">
+                <label class="form-check-label" for="statute">Statute</label>
+            </div>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+{% endblock %}

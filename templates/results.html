@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Search Results
+{% endblock %}
+
+{% block main %}
+    <h1 class="mb-4">Results for "{{ query|upper }}" ({{ search_type|capitalize }})</h1>
+    {% if results %}
+        <div class="search-results text-start mx-auto" style="max-width: 800px;">
+            <ul class="list-group">
+                {% for case in results %}
+                    <li class="list-group-item">
+                        <div class="row align-items-center">
+                            <div class="col-12 col-md-8 mb-2 mb-md-0">
+                                <div class="fw-bold">{{ case['title'] }}</div>
+                                <div class="text-muted small mt-1">
+                                    {% if case.get('citation') %}{{ case['citation'] }}{% endif %}
+                                    {% if case.get('decision_date') %}
+                                        {% if case.get('citation') %} | {% endif %}
+                                        Decision Date: {{ case['decision_date'] }}
+                                    {% endif %}
+                                    {% if case.get('case_number') %}
+                                        {% if case.get('citation') or case.get('decision_date') %} | {% endif %}
+                                        {{ case['case_number'] }}
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-4 text-md-end">
+                                {% if search_type == 'statute' %}
+                                    <a href="{{ url_for('select_statute', url=case['url'], title=case['title']) }}" class="btn btn-info btn-sm">Select</a>
+                                {% else %}
+                                    <div class="btn-group">
+                                        <a href="{{ case['url'] }}" target="_blank" class="btn btn-primary btn-sm">View on Site</a>
+                                        {% if case.get('pdf') %}
+                                            <a href="{{ case['pdf'] }}" target="_blank" class="btn btn-outline-secondary btn-sm ms-2">
+                                                <i class="fa fa-file-pdf-o"></i> PDF
+                                            </a>
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% else %}
+        <p class="alert alert-info">No results found for "{{ query }}".</p>
+    {% endif %}
+    <div class="mt-4">
+        <a href="/" class="btn btn-secondary">Back to Search</a>
+    </div>
+{% endblock %}
